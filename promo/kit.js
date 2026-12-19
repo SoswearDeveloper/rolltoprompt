@@ -81,7 +81,7 @@ export function person({ skin = 0xf1c27d, shirt = 0xff4d4d, sleeves, pants = 0x2
   torso.scale.set(bulk, 1, bulk > 1 ? 1.1 : 1);
   const head = add(g, new THREE.Group(), 0, 1.6, 0);
   head.add(new THREE.Mesh(new THREE.SphereGeometry(0.48, 8, 6), toon(skin)));
-  if (!extras.includes("cap")) {
+  if (!extras.includes("cap") && !extras.includes("beanie")) {
     add(head, new THREE.Mesh(new THREE.SphereGeometry(0.51, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2.4), toon(hair)), 0, 0, 0).rotation.x = -0.3;
   }
   const whites = [], pupils = [];
@@ -118,6 +118,19 @@ export function person({ skin = 0xf1c27d, shirt = 0xff4d4d, sleeves, pants = 0x2
   if (extras.includes("cap")) {
     add(head, new THREE.Mesh(new THREE.SphereGeometry(0.53, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2.3), toon(0xe11d1d)), 0, 0.02, 0);
     add(head, new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.4), toon(0xe11d1d)), 0, 0.22, -0.55);
+  }
+  if (extras.includes("beanie")) {
+    add(head, new THREE.Mesh(new THREE.SphereGeometry(0.53, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2.1), toon(0x15803d)), 0, 0.26, 0).scale.y = 1.15;
+    [[0xe11d1d, 0.28], [0xfacc15, 0.39]].forEach(([c, y]) => {
+      add(head, new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.06, 4, 14), toon(c)), 0, y, 0).rotation.x = Math.PI / 2;
+    });
+  }
+  if (extras.includes("stoned")) {
+    whites.forEach((w) => {
+      w.material.color.set(0xff5a5a);
+      const lid = add(head, new THREE.Mesh(new THREE.SphereGeometry(0.19, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2), toon(skin)), w.position.x, w.position.y, w.position.z);
+      lid.rotation.x = 0.3;
+    });
   }
   if (extras.includes("collar")) add(g, new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.07, 4, 12), toon(0xffc72c)), 0, 1.2, 0).rotation.x = Math.PI / 2;
   if (extras.includes("stripes")) {

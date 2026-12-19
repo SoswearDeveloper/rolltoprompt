@@ -5,11 +5,11 @@ import {
 
 const HAIKU = "Still on the cold floor,\na kangaroo dreams of flight —\neven the stars weep.";
 const TERM = '<div>&gt; <span class="typed"></span>█</div>';
-const FINALE = 21.6;
+const STONER = 21.6, FINALE = STONER + 6;
 const ART = FINALE + 3.8, CROWD = FINALE + 4.8, TURN = FINALE + 6.8, MELT = FINALE + 7.6, SINK = FINALE + 9.4;
 const REVEAL = SINK + 1.4, OUTRO = FINALE + 13.4;
 
-export const duration = 39;
+export const duration = 45;
 export const fonts = ["italic 600 80px 'Playfair Display'"];
 
 export const captions = [
@@ -29,6 +29,14 @@ export const captions = [
   { from: 15.7, to: 21.6, top: 130, cls: "namecard", html: "MEGA CHAD<br>PRO BREAKDANCER<small>the floor rolls him</small>", anim: "slam shake" },
   { from: 17.6, to: 21.6, top: 1170, cls: "term", html: TERM, type: { at: 17.8, text: "Build a SaaS that prints money. Make no mistakes.\n[OK] shipped. $10M ARR.", cps: 32 } },
   { from: 20.0, to: 21.6, top: 1530, cls: "score small good", html: "VIBE ROLL SCORE<b>100/100</b>", anim: "slam" },
+
+  { from: STONER + 0.05, to: STONER + 1.2, top: 170, cls: "big", html: "ENHANCE.", anim: "slam" },
+  { from: STONER + 0.5, to: STONER + 3.0, top: 1160, cls: "check", html: "<span>LEAN ✓</span>", anim: "slam", rot: -6 },
+  { from: STONER + 1.0, to: STONER + 3.0, top: 1360, cls: "check", html: "<span>VERIFIED ✓</span>", anim: "slam", rot: 4 },
+  { from: STONER + 1.5, to: STONER + 3.0, top: 1560, cls: "check", html: "<span>BLAZABLE ✓</span>", anim: "slam shake", rot: -3 },
+  { from: STONER + 2.0, to: FINALE, top: 150, cls: "namecard", html: "THE STONER<small>focused since 4:20</small>", anim: "pop wobble" },
+  { from: STONER + 3.0, to: FINALE, top: 1170, cls: "term", html: TERM, type: { at: STONER + 3.1, text: "Design the perfect snack. Crunchy, gooey, ready by 4:20.", cps: 30 } },
+  { from: STONER + 4.6, to: FINALE, top: 1530, cls: "score small good", html: "VIBE ROLL SCORE<b>420/100</b>", anim: "slam" },
 
   { from: FINALE + 0.2, to: FINALE + 1.4, top: 230, cls: "soft", html: "and then…", anim: "fade" },
   { from: FINALE + 1.0, to: ART, top: 170, cls: "big", html: "SHE<br>ROLLED.", anim: "slam" },
@@ -50,12 +58,14 @@ const CAM = cameraPath([
   [0, [0, 4.2, 8.5], [0, 0.6, 0]],
   [2.5, [0, 4.2, 8.5], [0, 0.6, 0]],
   [3.5, [0, 2.8, 10.5], [0, 1.5, 0]],
-  [FINALE - 0.2, [0, 2.8, 10.5], [0, 1.5, 0]],
+  [STONER - 0.001, [0, 2.8, 10.5], [0, 1.5, 0]],
+  [STONER, [0, 1.5, 5.4], [0, 1.1, 0]],
+  [FINALE - 0.2, [0, 1.6, 5.0], [0, 1.1, 0]],
   [FINALE + 0.8, [0, 2.6, 9.4], [0, 2.3, -1.2]],
   [OUTRO - 0.1, [0, 2.6, 9.4], [0, 2.3, -1.2]],
   [OUTRO + 0.6, [0, 0, 15], [0, 0, 0]],
   [99, [0, 0, 15], [0, 0, 0]],
-], [[2.6, 0.4], [15.6, 0.6], [FINALE, 0.3], [TURN + 0.3, 0.35], [SINK, 0.5], [REVEAL, 0.4], [OUTRO + 0.1, 0.4]]);
+], [[2.6, 0.4], [15.6, 0.6], [STONER + 1.5, 0.15], [FINALE, 0.3], [TURN + 0.3, 0.35], [SINK, 0.5], [REVEAL, 0.4], [OUTRO + 0.1, 0.4]]);
 
 function noobAt(r, u) {
   r.reset();
@@ -152,6 +162,16 @@ function chadAt(r, u) {
   pose(r.p, { la, ra, ll, rl });
 }
 
+function stonerAt(r, u) {
+  r.reset();
+  r.base.position.set(0, 0.25, 0);
+  r.lay.rotation.x = 0.12 + Math.sin(u * 1.1) * 0.02;
+  const roll = Math.sin(u * 14) * 0.06;
+  pose(r.p, { la: [1.4 + roll, -0.4], ra: [1.4 - roll, -0.4], ll: [1.5, 0.75], rl: [1.5, 0.75] });
+  r.p.userData.head.rotation.x = 0.15 + Math.sin(u * 1.3) * 0.03;
+  r.p.userData.pupils.forEach((pu, i) => pu.position.set(i ? 0.16 : -0.16, -0.02, 0.5));
+}
+
 function poetAt(r, u) {
   r.reset();
   let la = [0, 0.1], ra = [0, 0.1], ll = [0, 0], rl = [0, 0];
@@ -213,12 +233,14 @@ export function build({ scene, camera, bg, font, lights }) {
   const dancer = rig({ shirt: 0xff8fd8, pants: 0xffc0e8, shoes: 0xffffff, hair: 0x2a1a0a, extras: ["tutu", "bun"] });
   const fighter = rig({ shirt: 0x151515, sleeves: 0x151515, pants: 0x151515, shoes: 0xf1c27d, hair: 0x111111, skin: 0xe0ac69, extras: ["headband"] });
   const chad = rig({ shirt: 0xffffff, pants: 0x111111, shoes: 0xff2222, skin: 0xe8b07a, bulk: 1.35, extras: ["shades", "jaw", "cap"] });
+  const stoner = rig({ shirt: 0x6d28d9, sleeves: 0x6d28d9, pants: 0x6b7280, shoes: 0xffffff, skin: 0xc98b5a, extras: ["beanie", "stoned"] });
   const poet = rig({ shirt: 0x00843d, sleeves: 0x00843d, pants: 0x00843d, shoes: 0xffffff, hair: 0x6b3a1e, extras: ["ponytail", "collar", "stripes"] });
   const acts = [
     [noob, 0, 2.7, noobAt],
     [dancer, 3.6, 9.6, dancerAt],
     [fighter, 9.6, 15.6, fighterAt],
-    [chad, 15.6, FINALE, chadAt],
+    [chad, 15.6, STONER, chadAt],
+    [stoner, STONER, FINALE, stonerAt],
     [poet, FINALE, OUTRO, poetAt],
   ];
   acts.forEach(([r]) => scene.add(r.base));
@@ -323,6 +345,31 @@ export function build({ scene, camera, bg, font, lights }) {
   })));
   const eyeLocal = new THREE.Vector3();
 
+  const paper = toon(0xf5f0e6);
+  const joint = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.045, 0.6, 10), paper);
+  body.rotation.z = Math.PI / 2;
+  const twist = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.09, 8), paper);
+  twist.rotation.z = -Math.PI / 2;
+  twist.position.x = 0.35;
+  const crutch = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.1, 10), toon(0xc8a46a));
+  crutch.rotation.z = Math.PI / 2;
+  crutch.position.x = -0.32;
+  const ember = glowSprite("rgba(255,110,20,0.95)");
+  ember.position.x = 0.4;
+  ember.scale.setScalar(0.22);
+  joint.add(body, twist, crutch, ember);
+  scene.add(joint);
+  const smoke = Array.from({ length: 7 }, (_, j) => {
+    const s = glowSprite("rgba(215,215,225,0.55)");
+    s.userData.phase = j / 7;
+    scene.add(s);
+    return s;
+  });
+  const CLOSE_OFFSET = new THREE.Vector3(0.3, 0.12, 1.45);
+  const closeCam = new THREE.Vector3(), closeLook = new THREE.Vector3();
+  const handL = new THREE.Vector3(), handR = new THREE.Vector3(), tip = new THREE.Vector3();
+
   const coin = proCoin(font, rand);
   scene.add(...coin.parts);
 
@@ -415,7 +462,35 @@ export function build({ scene, camera, bg, font, lights }) {
       s.scale.setScalar(0.24 * (1 - p * 0.5));
     }
 
+    const jointOn = t >= STONER && t < FINALE - 0.2;
+    joint.visible = jointOn;
+    const lit = jointOn && t >= STONER + 4.4;
+    ember.visible = lit;
+    for (const s of smoke) s.visible = lit;
+    if (jointOn) {
+      const { arms } = stoner.p.userData;
+      arms[0].localToWorld(handL.set(0, -1.0, 0));
+      arms[1].localToWorld(handR.set(0, -1.0, 0));
+      joint.position.addVectors(handL, handR).multiplyScalar(0.5);
+      joint.position.y += 0.04;
+      joint.rotation.set((t - STONER) * 9, 0, Math.sin(t * 3) * 0.05);
+      joint.scale.setScalar(1 - seg(t, FINALE - 0.4, FINALE - 0.2));
+      joint.updateMatrixWorld();
+      tip.set(0.42, 0, 0).applyMatrix4(joint.matrixWorld);
+      for (const s of smoke) {
+        const k = (t * 0.6 + s.userData.phase) % 1;
+        s.position.set(tip.x + Math.sin(k * 7 + s.userData.phase * 9) * 0.25 * k, tip.y + k * 2.2, tip.z - k * 0.4);
+        s.scale.setScalar(0.15 + k * 0.9);
+        s.material.opacity = 1 - k;
+      }
+    }
+
     coin.frame(t, OUTRO + 0.4, lerp(-10, 3.9, backOut(seg(t, OUTRO + 0.4, OUTRO + 1.2))), 0.75);
-    CAM(camera, t, t > 3.5 && t < FINALE ? 1.2 : 0);
+    CAM(camera, t, t > 3.5 && t < STONER ? 1.2 : 0);
+    const close = t >= STONER && t < FINALE ? 1 - inOut(seg(t, STONER + 1.8, STONER + 2.9)) : 0;
+    if (close > 0) {
+      camera.position.lerp(closeCam.copy(joint.position).add(CLOSE_OFFSET), close);
+      camera.lookAt(closeLook.set(0, 1.1, 0).lerp(joint.position, close));
+    }
   };
 }
