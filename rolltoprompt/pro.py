@@ -6,7 +6,7 @@ import sys
 import time
 import unicodedata
 
-PRICING_URL = "https://rayoreher.github.io/rolltoprompt/#pricing"
+PRICING_URL = "https://sosweardeveloper.github.io/rolltoprompt/#pricing"
 BOX_WIDTH = 64
 
 

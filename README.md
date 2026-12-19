@@ -8,7 +8,7 @@
 
 <sub>*if you're good</sub>
 
-[🌐 Website](https://rayoreher.github.io/rolltoprompt/) · [💸 Pricing](https://rayoreher.github.io/rolltoprompt/#pricing) · [🔒 Pro](https://rayoreher.github.io/rolltoprompt/#pricing)
+[🌐 Website](https://sosweardeveloper.github.io/rolltoprompt/) · [💸 Pricing](https://sosweardeveloper.github.io/rolltoprompt/#pricing) · [🔒 Pro](https://sosweardeveloper.github.io/rolltoprompt/#pricing)
 
 ![license](https://img.shields.io/badge/license-MIT-green) ![AGI](https://img.shields.io/badge/AGI-ready-ff00cc) ![accuracy](https://img.shields.io/badge/accuracy-99.97%25%20(Pro)-gold) ![investors](https://img.shields.io/badge/investors-1-blue)
 
@@ -47,7 +47,7 @@ $ rolltoprompt my_roll.mp4 --pro
 Needs Python 3.10+ and `ffmpeg`. No other dependencies, because we couldn't afford them.
 
 ```bash
-pip install git+https://github.com/rayoreher/rolltoprompt
+pip install git+https://github.com/SoswearDeveloper/rolltoprompt
 ```
 
 ## Use
