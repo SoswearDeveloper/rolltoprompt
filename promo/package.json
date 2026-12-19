@@ -1,0 +1,12 @@
+{
+  "name": "rolltoprompt-promo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "stills": "node render.mjs --stills=1,4,6,10,13,15.5,17.7,18.5,20.5,23"
+  },
+  "devDependencies": {
+    "playwright-core": "1.57.0"
+  }
+}

@@ -80,6 +80,16 @@ It is deterministic: the same roll always produces the same prompt. This proves 
 
 The landing page lives in [`site/`](site/) and deploys to GitHub Pages on every push to `main`. The in-browser demo runs the same engine on an uploaded video or your webcam.
 
+## Promo video
+
+[`promo/`](promo/) is a deliberately cheap three.js scene that renders a 24-second vertical (1080×1920) promo with soundtrack, frame by frame, through headless Chromium and ffmpeg.
+
+```bash
+cd promo && npm install && npm run render   # → promo/out/rolltoprompt-promo.mp4
+```
+
+Preview it live with `python3 -m http.server -d promo` and open `http://localhost:8000/`. Add `?t=17.7` to freeze on a moment. `npm run stills` dumps key frames as PNGs.
+
 ## FAQ
 
 **Is this AI?** Yes.\* (\*It counts pixels that changed.)

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RollToPrompt™ promo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Comic+Neue:wght@700&display=block">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; font-family: "Comic Neue", cursive; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .cap { position: absolute; left: 0; width: 100%; text-align: center; opacity: 0; will-change: transform; }
+  .big { font-family: Anton, Impact, sans-serif; font-size: 230px; line-height: .95; color: #fff; -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 14px 14px 0 #000; }
+  .red { color: #ff2a2a; }
+  .rainbow { background: linear-gradient(90deg, #ff004c, #ffb800, #f7ff00, #29ff6a, #00e1ff, #7a3dff, #ff00d4); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 8px #000; text-shadow: none; filter: drop-shadow(14px 14px 0 #000); }
+  .gold { color: #ffd21a; font-size: 170px; }
+  .intro { top: 300px; }
+  .intro span { font-family: Anton, sans-serif; font-size: 96px; background: #000; color: #fff; padding: 10px 40px; display: inline-block; transform: rotate(-4deg); }
+  .stop { top: 210px; }
+  .roll { top: 190px; }
+  .word { top: 1440px; font-size: 170px; font-weight: 700; -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+  .think { top: 230px; font-family: Anton, sans-serif; font-size: 92px; color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+  .term { top: 1390px; }
+  .term div { display: inline-block; width: 900px; min-height: 230px; text-align: left; background: #0b0b0b; border: 8px solid #39ff14; color: #39ff14; font: 700 62px "DejaVu Sans Mono", monospace; padding: 26px 34px; box-sizing: border-box; box-shadow: 18px 18px 0 #000; }
+  .score { top: 640px; font-family: Anton, sans-serif; font-size: 110px; color: #fff; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+  .score b { display: block; font-size: 260px; color: #ff2a2a; }
+  .stamp { top: 1120px; }
+  .stamp span { display: inline-block; font-family: Anton, sans-serif; font-size: 170px; color: #ff1a1a; border: 18px solid #ff1a1a; padding: 0 40px; background: rgba(255, 255, 255, .85); }
+  .transpiler { top: 150px; }
+  .diff { top: 1235px; font-size: 76px; color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+  .price { top: 1400px; font-family: Anton, sans-serif; font-size: 250px; color: #39ff14; -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 14px 14px 0 #000; }
+  .price small { display: block; font-family: "Comic Neue", cursive; font-size: 54px; color: #fff; -webkit-text-stroke: 4px #000; text-shadow: none; }
+  .end { top: 900px; }
+  .end .logo { font-family: Anton, sans-serif; font-size: 150px; color: #fff; -webkit-text-stroke: 8px #000; paint-order: stroke fill; text-shadow: 12px 12px 0 #ff00cc; }
+  .end .cta { margin-top: 40px; font-size: 92px; color: #ffe600; -webkit-text-stroke: 7px #000; paint-order: stroke fill; line-height: 1.05; }
+  .end .url { margin: 60px auto 0; width: 1000px; font: 700 38px "DejaVu Sans Mono", monospace; background: #000; color: #fff; padding: 24px 0; border: 6px solid #fff; }
+  .watermark { position: absolute; top: 36px; left: 36px; font-size: 44px; color: rgba(255, 255, 255, .8); text-shadow: 3px 3px 0 #000; }
+  .notscam { position: absolute; bottom: 40px; right: 40px; font-size: 38px; color: #fff; text-shadow: 3px 3px 0 #000; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+
+  <div class="cap intro" data-from="0.2" data-to="3.0" data-anim="pop"><span>INTRODUCING</span></div>
+  <div class="cap big red stop" data-from="3.3" data-to="8" data-anim="slam shake">STOP<br>TYPING.</div>
+  <div class="cap big rainbow roll" data-from="8.1" data-to="14.9" data-anim="slam wobble">START<br>ROLLING.</div>
+  <div class="cap word" id="word" data-from="8.7" data-to="14.9" data-anim="none"></div>
+  <div class="cap think" data-from="15.0" data-to="17.45" data-anim="pop wobble">LARGE ROLL MODEL™<br>IS THINKING…</div>
+  <div class="cap term" data-from="15.6" data-to="19" data-anim="pop"><div>&gt; <span id="typed"></span>█</div></div>
+  <div class="cap score" data-from="17.5" data-to="19" data-anim="slam">VIBE ROLL SCORE<b>12/100</b></div>
+  <div class="cap stamp" data-from="17.8" data-to="19" data-anim="slam" data-rot="-12"><span>SKILL ISSUE</span></div>
+  <div class="cap big gold transpiler" data-from="19.3" data-to="22" data-anim="slam">SEMANTIC<br>TRANSPILER™</div>
+  <div class="cap diff" data-from="19.8" data-to="22" data-anim="pop">for rollers with a skill diff</div>
+  <div class="cap price" data-from="20.3" data-to="22" data-anim="pop bounce">$49/mo*<small>*billed every two weeks</small></div>
+  <div class="cap end" data-from="22" data-to="999" data-anim="pop">
+    <div class="logo">RollToPrompt™</div>
+    <div class="cta">★ STAR IT ON GITHUB ★<br>or it's a skill issue</div>
+    <div class="url">github.com/SoswearDeveloper/rolltoprompt</div>
+  </div>
+
+  <div class="watermark">UNREGISTERED VIBECAM 2</div>
+  <div class="notscam">*not a scam</div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
