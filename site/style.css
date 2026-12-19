@@ -72,7 +72,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-item
 #bar { height: 100%; width: 0; background: linear-gradient(90deg, #ff00cc, #ffcc00); transition: width .15s; }
 .out-label { display: block; font-weight: bold; margin-top: 1rem; }
 #out { width: 100%; font-family: "Courier New", monospace; font-size: 1.2rem; padding: .7rem; border: 4px solid #000; background: #111; color: #39ff14; resize: vertical; }
-.translate-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+.transpile-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
 .steps { margin-top: 1rem; font-family: "Courier New", monospace; background: #000; color: #0f0; padding: 1rem; border: 3px solid #0f0; }
 .steps p { margin: .2rem 0; }
 .jargon { margin-top: 1rem; padding: 1.2rem; background: linear-gradient(135deg, #fff8d6, #ffe680); border: 4px double #b8860b; font-family: Georgia, serif; font-size: 1.15rem; line-height: 1.6; }
@@ -157,3 +157,6 @@ footer a { color: #ffe600; }
   .arrow { transform: rotate(90deg); }
   .plan.hot { transform: none; }
 }
+
+.vibe { margin-top: 1rem; padding: .8rem 1rem; background: #ffe0e0; border: 4px solid #c00; font-size: 1.1rem; transform: rotate(-.5deg); }
+.vibe b { font-family: Impact, sans-serif; font-size: 1.6rem; color: #c00; }

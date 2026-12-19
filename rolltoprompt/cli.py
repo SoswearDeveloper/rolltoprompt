@@ -9,13 +9,13 @@ from .engine import read_frames, to_prompt, tokenize
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="rolltoprompt",
-        description="Roll on the mat. Get a prompt. Stop typing forever.",
+        description="Roll on the mat. Get a perfect prompt. Bad prompts are a skill issue.",
     )
     parser.add_argument("video", nargs="?", help="video file of your roll")
     parser.add_argument("--live", nargs="?", const="/dev/video0", metavar="DEVICE",
-                        help="translate from a webcam in real time (default /dev/video0)")
+                        help="roll live in front of a webcam (default /dev/video0)")
     parser.add_argument("--json", action="store_true", help="emit timestamped tokens")
-    parser.add_argument("--pro", action="store_true", help="translate gibberish into professional jargon")
+    parser.add_argument("--pro", action="store_true", help="Semantic Transpiler™: for rollers with a skill diff")
     args = parser.parse_args(argv)
 
     if args.live:
@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     print(prompt or "mmm")
     if args.pro:
         try:
-            print(pro.translate(prompt))
+            print(pro.transpile(prompt))
         except (pro.ProRequired, pro.LicenseTierInsufficient) as err:
             print(err, file=sys.stderr)
             return 2

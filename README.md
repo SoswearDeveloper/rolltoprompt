@@ -4,7 +4,9 @@
 
 ### STOP TYPING. START ROLLING.
 
-**The world's first Large Roll Model (LRM).** Roll on the mat in front of a camera. Get a prompt.
+**The world's first Large Roll Model (LRM).** Roll on the mat in front of a camera. Get a perfect prompt.*
+
+<sub>*if you're good</sub>
 
 [🌐 Website](https://rayoreher.github.io/rolltoprompt/) · [💸 Pricing](https://rayoreher.github.io/rolltoprompt/#pricing) · [🔒 Pro](https://rayoreher.github.io/rolltoprompt/#pricing)
 
@@ -14,20 +16,20 @@
 
 ---
 
-Why write prompts like it's 2023? RollToPrompt watches you roll and turns your movement into **proprietary latent motion tokens**:
+Why write prompts like it's 2023? RollToPrompt watches you roll and turns your movement into a **perfect prompt**:
 
 ```
 $ rolltoprompt my_roll.mp4
 hrrnk ploop ploop ghhk-ghhk mmmmmmmmm skrrt WHUMP
 ```
 
-That's your prompt. Paste it into any AI. It will not understand it either.
+That's your prompt. It is exactly what you rolled. The Large Roll Model is fully functional and has never been wrong.
 
-## 🔒 Want to know what it means?
+## 🤔 My prompt looks like gibberish
 
-The open-source engine outputs gibberish. **That is the free tier.**
+That's a skill issue. You're just not a good enough vibe roller yet. Elite vibe rollers get flawless prompts on the free tier every time.
 
-To turn gibberish into professional technique jargon, you need the **RollToPrompt Pro™ Semantic Translator** (closed source):
+For rollers with a skill diff, there's the **RollToPrompt Pro™ Semantic Transpiler** (closed source). It transpiles what you rolled into what you meant to roll:
 
 > *"Opened with a textbook hip escape, then transitioned seamlessly into a guard pull into closed guard (chained ×2), before threatening a collar-sleeve grip break…"*
 >
@@ -35,10 +37,10 @@ To turn gibberish into professional technique jargon, you need the **RollToPromp
 
 ```
 $ rolltoprompt my_roll.mp4 --pro
-🔒 SEMANTIC TRANSLATION IS A PRO FEATURE — only $49/mo*
+🔒 GETTING BAD PROMPTS? THAT'S A SKILL ISSUE. — Semantic Transpiler™ only $49/mo*
 ```
 
-\* billed every two weeks. The Pro translator is closed source. Please do not open your browser's devtools on the website.
+\* billed every two weeks. Nobody has to know. The transpiler is closed source. Please do not open your browser's devtools on the website.
 
 ## Install
 
@@ -54,7 +56,7 @@ pip install git+https://github.com/rayoreher/rolltoprompt
 rolltoprompt roll.mp4            # video → prompt
 rolltoprompt roll.mp4 --json     # timestamped tokens, for serious researchers
 rolltoprompt --live              # real-time, from /dev/video0. roll in front of your laptop.
-rolltoprompt roll.mp4 --pro      # 🔒
+rolltoprompt roll.mp4 --pro      # 🔒 for rollers with a skill diff
 ```
 
 ## How the Large Roll Model works
@@ -72,7 +74,7 @@ rolltoprompt roll.mp4 --pro      # 🔒
 
 4. Repeats get hyphenated (`ghhk-ghhk`), long stalls stretch (`mmmmmmmmm`), chains of 5+ get `!`.
 
-It is deterministic: the same roll always produces the same gibberish. This proves it is a language.
+It is deterministic: the same roll always produces the same prompt. This proves the prompt is correct and any problem is with the roll.
 
 ## Website
 
@@ -82,8 +84,10 @@ The landing page lives in [`site/`](site/) and deploys to GitHub Pages on every 
 
 **Is this AI?** Yes.\* (\*It counts pixels that changed.)
 
-**Is this a real product?** The gibberish engine is real and MIT-licensed. Pro, the pricing, the testimonials and the investor are a bit. Nothing is for sale.
+**Why are my prompts bad?** They aren't. Train harder, or transpile.
+
+**Is this a real product?** The Large Roll Model is real and MIT-licensed. Pro, the pricing, the testimonials and the investor are a bit. Nothing is for sale.
 
 ## License
 
-MIT for the gibberish. The jargon is ~~closed source~~ in `site/app.js`.
+MIT for the Large Roll Model. The Semantic Transpiler™ is ~~closed source~~ in `site/app.js`.

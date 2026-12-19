@@ -87,11 +87,16 @@ function begin() {
   bar.style.width = "0%";
   $("#jargon").hidden = true;
   $("#steps").hidden = true;
+  $("#vibe").hidden = true;
   $("#stop").hidden = false;
 }
 
 function finish(sounds) {
   out.value = toPrompt(sounds) || "mmm";
+  const vibe = $("#vibe");
+  vibe.hidden = false;
+  vibe.innerHTML = `🎯 Vibe Roll Score: <b>${3 + (hash(out.value) % 38)}/100</b> — SKILL ISSUE DETECTED.<br>
+    Your prompt is perfect. Your rolling isn't. The Semantic Transpiler™ can close the gap.`;
   $("#stop").hidden = true;
   stopper = null;
 }
@@ -128,7 +133,7 @@ $("#cam").addEventListener("click", async () => {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: true });
   } catch {
-    out.value = "📵 No webcam access. Translation of your refusal: mmmmmmmmmmmm";
+    out.value = "📵 No webcam access. Refusing the camera is a skill issue. Your prompt: mmmmmmmmmmmm";
     return;
   }
   begin();
@@ -154,7 +159,7 @@ $("#cam").addEventListener("click", async () => {
 
 $("#stop").addEventListener("click", () => stopper?.());
 
-// ─── RollToPrompt Pro™ Semantic Translator — CLOSED SOURCE, DO NOT READ ───
+// ─── RollToPrompt Pro™ Semantic Transpiler — CLOSED SOURCE, DO NOT READ ───
 
 const JARGON = {
   shff: ["a textbook hip escape", "a crisp shrimp back to guard", "a defensive frame-and-shrimp"],
@@ -180,7 +185,7 @@ function hash(s) {
   return h >>> 0;
 }
 
-function translate(prompt) {
+function transpile(prompt) {
   const words = prompt.trim().split(/\s+/).filter(Boolean);
   const shown = words.slice(0, 7);
   const phrases = shown.map((w, i) => {
@@ -204,7 +209,7 @@ function translate(prompt) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-$("#translate").addEventListener("click", async () => {
+$("#transpile").addEventListener("click", async () => {
   const used = Number(localStorage.getItem("r2p_free") || 0);
   if (used >= 1) return paywall();
   const prompt = out.value.trim() || "mmm";
@@ -213,21 +218,22 @@ $("#translate").addEventListener("click", async () => {
   steps.innerHTML = "";
   $("#jargon").hidden = true;
   for (const line of [
-    "> Tokenizing grunts…",
+    "> Detecting skill issue… found",
     "> Uploading to LatentMat™ cloud (a laptop)…",
     "> Consulting 14 black belts in a datacenter…",
     "> Applying blockchain to the guard pass…",
-    "> Deducting 1 free Semantic Token™…",
+    "> Transpiling vibes into jargon…",
+    "> Deducting 1 free Semantic Transpile™…",
   ]) {
     steps.insertAdjacentHTML("beforeend", `<p>${line}</p>`);
     await sleep(650);
   }
   localStorage.setItem("r2p_free", String(used + 1));
-  const t = translate(prompt);
+  const t = transpile(prompt);
   const j = $("#jargon");
   j.hidden = false;
-  j.innerHTML = `<h3>📜 Professional Technique Report</h3><p>${t.text}</p>
-    <p class="meta">🎓 Estimated belt: <b>${t.belt}</b> · Confidence: <b>${t.confidence}%</b> · Free Semantic Tokens™ left: <b>0</b></p>`;
+  j.innerHTML = `<h3>📜 Transpiled Technique Report</h3><p>${t.text}</p>
+    <p class="meta">🎓 Estimated belt: <b>${t.belt}</b> · Confidence: <b>${t.confidence}%</b> · Free Semantic Transpiles™ left: <b>0</b></p>`;
 });
 
 const modal = $("#modal"), modalBody = $("#modalBody");
@@ -235,12 +241,12 @@ function openModal(html) { modalBody.innerHTML = html; modal.hidden = false; }
 modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest("[data-close]")) modal.hidden = true; });
 
 function paywall() {
-  openModal(`<h2>🔒 OUT OF SEMANTIC TOKENS™</h2>
-    <p>You've used <b>1/1</b> free translations this lifetime.</p>
-    <p>Your gibberish is <b>98% likely</b> to contain a world-class technique. Don't let it go to waste.</p>
+  openModal(`<h2>🔒 OUT OF SEMANTIC TRANSPILES™</h2>
+    <p>You've used <b>1/1</b> free transpiles this lifetime.</p>
+    <p>Your prompt is perfect. Your rolling isn't. Let the Semantic Transpiler™ close the skill gap so nobody has to know.</p>
     <div class="row"><button class="buy" data-buy>UPGRADE TO PRO — $49/mo</button></div>
     <div class="row"><button class="nope" data-exposure>Pay with exposure instead</button></div>
-    <div class="row"><button class="nope" data-close>No thanks, I prefer not knowing what I did on the mat</button></div>`);
+    <div class="row"><button class="nope" data-close>No thanks, I'll just get good</button></div>`);
 }
 
 document.addEventListener("click", (e) => {
@@ -254,7 +260,7 @@ document.addEventListener("click", (e) => {
   }
   if (e.target.closest("[data-exposure]")) {
     localStorage.removeItem("r2p_free");
-    openModal(`<h2>🙏 DEAL.</h2><p>Your free Semantic Token™ has been restored. Please tell 10 friends.</p>
+    openModal(`<h2>🙏 DEAL.</h2><p>Your free Semantic Transpile™ has been restored. Please tell 10 friends.</p>
       <div class="row"><button class="btn" data-close>Osu</button></div>`);
   }
   if (e.target.closest("[data-cookie]")) $("#cookie").remove();
@@ -274,7 +280,7 @@ setInterval(() => {
 }, 4200);
 
 const CITIES = ["Ohio", "a gym in Lisbon", "São Paulo", "a garage in Texas", "Melbourne", "the parking lot", "your gym (probably)", "Narnia"];
-const ACTS = ["just upgraded to Pro 🔥", "rolled a full SaaS 💻", "translated a berimbolo 🌀", "got their first mmmm 🐌", "bought the Lifetime Deal (billed weekly) 🤑", "tapped to the paywall 🏳️"];
+const ACTS = ["just upgraded to Pro 🔥", "rolled a full SaaS 💻", "transpiled a skill issue into a berimbolo 🌀", "admitted it was a skill issue 🐌", "bought the Lifetime Deal (billed weekly) 🤑", "tapped to the paywall 🏳️"];
 const toast = $("#toast");
 setInterval(() => {
   toast.textContent = `🔔 Someone in ${pick(CITIES)} ${pick(ACTS)}`;
@@ -316,7 +322,8 @@ const chat = $("#chat"), chatLog = $("#chatLog");
 const REPLIES = [
   "Great question! The answer is available in Pro. 🔒",
   "Have you tried rolling it instead of typing it?",
-  "I've translated your message: <code>hrrnk mmmm</code>. For meaning, upgrade.",
+  "I rolled your message: <code>hrrnk mmmm</code>. It's perfect. If it looks wrong to you, that's a skill issue.",
+  "Sounds like a skill issue. The Semantic Transpiler™ can help.",
   "Osu! 🙇 Upgrade to Pro.",
   "Our engineers (Gary) are looking into it.",
   "That sounds like a Black Belt Enterprise problem. Contact sales (me). Upgrade to Pro.",
