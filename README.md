@@ -91,6 +91,8 @@ The landing page lives in [`site/`](site/) and deploys to GitHub Pages on every 
 cd promo && npm install && npm run render   # → promo/out/<video>.mp4
 ```
 
+Web-sized copies (720p) are on the website in `site/media/`; re-encode them after a new render with `ffmpeg -i promo/out/<video>.mp4 -vf scale=720:1280 -crf 28 -movflags +faststart site/media/<video>.mp4`.
+
 Preview live with `python3 -m http.server -d promo`, then open `http://localhost:8000/?video=pro-rollers`. Add `&t=27` to freeze on a moment. Shared pieces (people, captions, camera, the PRO coin) live in `promo/kit.js`; each video is one file in `promo/videos/`.
 
 ## FAQ

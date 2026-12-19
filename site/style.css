@@ -150,12 +150,22 @@ footer a { color: #ffe600; }
 .modal-box .nope { background: none; border: 0; text-decoration: underline; font-family: inherit; font-size: .8rem; cursor: pointer; opacity: .6; }
 @keyframes pop { from { transform: scale(.3) rotate(-10deg); } }
 
+.watch { margin: 3rem auto; max-width: 900px; padding: 0 1rem; text-align: center; }
+.reels { display: flex; gap: 1.5rem; justify-content: center; margin: 1.5rem 0; }
+.reel { flex: 1 1 0; max-width: 360px; margin: 0; background: #fff; border: 5px solid #000; box-shadow: 10px 10px 0 #ff00cc; padding: .6rem .6rem .8rem; }
+.reel video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; border: 3px solid #000; }
+.reel figcaption { margin-top: .5rem; font-size: 1.15rem; line-height: 1.3; }
+.tilt-l { transform: rotate(-2deg); }
+.tilt-r { transform: rotate(1.5deg); }
 @media (max-width: 640px) {
   .sticker { width: 70px; height: 70px; font-size: .75rem; }
   .s3 { display: none; }
   .hero { padding-top: 5rem; }
   .arrow { transform: rotate(90deg); }
   .plan.hot { transform: none; }
+  .reels { gap: .7rem; }
+  .reel { padding: .35rem .35rem .5rem; border-width: 3px; box-shadow: 5px 5px 0 #ff00cc; }
+  .reel figcaption { font-size: .9rem; }
 }
 
 .vibe { margin-top: 1rem; padding: .8rem 1rem; background: #ffe0e0; border: 4px solid #c00; font-size: 1.1rem; transform: rotate(-.5deg); }
