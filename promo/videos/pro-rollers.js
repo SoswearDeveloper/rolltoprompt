@@ -1,13 +1,15 @@
 import {
-  THREE, STAND, rng, seg, lerp, backOut, inOut,
-  glowSprite, rig, pose, googly, proCoin, cameraPath,
+  THREE, STAND, rng, seg, lerp, clamp, backOut, inOut,
+  toon, glowSprite, rig, pose, googly, proCoin, cameraPath,
 } from "../kit.js";
 
 const HAIKU = "Still on the cold floor,\na kangaroo dreams of flight —\neven the stars weep.";
 const TERM = '<div>&gt; <span class="typed"></span>█</div>';
-const FINALE = 21.6, OUTRO = 31.6;
+const FINALE = 21.6;
+const ART = FINALE + 3.8, CROWD = FINALE + 4.8, TURN = FINALE + 6.8, MELT = FINALE + 7.6, SINK = FINALE + 9.4;
+const REVEAL = SINK + 1.4, OUTRO = FINALE + 13.4;
 
-export const duration = 35;
+export const duration = 39;
 export const fonts = ["italic 600 80px 'Playfair Display'"];
 
 export const captions = [
@@ -29,10 +31,13 @@ export const captions = [
   { from: 20.0, to: 21.6, top: 1530, cls: "score small good", html: "VIBE ROLL SCORE<b>100/100</b>", anim: "slam" },
 
   { from: FINALE + 0.2, to: FINALE + 1.4, top: 230, cls: "soft", html: "and then…", anim: "fade" },
-  { from: FINALE + 1.0, to: FINALE + 3.8, top: 170, cls: "big", html: "SHE<br>ROLLED.", anim: "slam" },
-  { from: FINALE + 3.9, to: OUTRO, top: 1250, cls: "haiku", html: '<span class="typed"></span>', type: { at: FINALE + 4.0, text: HAIKU, cps: 17 }, anim: "fade" },
-  { from: FINALE + 6.0, to: FINALE + 7.6, top: 170, cls: "tears", html: "THE CROWD<br>IS IN TEARS", anim: "pop wobble" },
-  { from: FINALE + 7.6, to: OUTRO, top: 150, cls: "score small inf", html: "VIBE ROLL SCORE <b>∞/100</b>", anim: "slam" },
+  { from: FINALE + 1.0, to: ART, top: 170, cls: "big", html: "SHE<br>ROLLED.", anim: "slam" },
+  { from: ART + 0.5, to: TURN, top: 930, cls: "namecard", html: "SHE IS MAKING<br>FINE ART", anim: "pop wobble" },
+  { from: TURN, to: MELT, top: 930, cls: "tears", html: "THEY CAN'T<br>HANDLE IT", anim: "slam shake" },
+  { from: MELT, to: SINK, top: 930, cls: "tears", html: "THE CROWD<br>IS MELTING", anim: "pop wobble" },
+  { from: SINK, to: REVEAL, top: 900, cls: "score small inf", html: "VIBE ROLL SCORE <b>∞/100</b>", anim: "slam" },
+  { from: REVEAL, to: OUTRO, top: 900, cls: "namecard", html: "IT'S A PROMPT<br>FOR CLAUDE.", anim: "slam shake" },
+  { from: REVEAL + 0.3, to: OUTRO, top: 1290, cls: "term", html: TERM, type: { at: REVEAL + 0.4, text: 'claude -p "$(cat haiku.txt)"\nClaude: …give me a minute.', cps: 34 } },
 
   { from: OUTRO + 0.1, to: OUTRO + 1.3, top: 640, cls: "big mid", html: "NOT A PRO<br>ROLLER?", anim: "slam shake" },
   {
@@ -46,11 +51,11 @@ const CAM = cameraPath([
   [2.5, [0, 4.2, 8.5], [0, 0.6, 0]],
   [3.5, [0, 2.8, 10.5], [0, 1.5, 0]],
   [FINALE - 0.2, [0, 2.8, 10.5], [0, 1.5, 0]],
-  [FINALE + 0.8, [0, 2.6, 9.4], [0, 1.6, -1.2]],
-  [OUTRO - 0.1, [0, 2.6, 9.4], [0, 1.6, -1.2]],
+  [FINALE + 0.8, [0, 2.6, 9.4], [0, 2.3, -1.2]],
+  [OUTRO - 0.1, [0, 2.6, 9.4], [0, 2.3, -1.2]],
   [OUTRO + 0.6, [0, 0, 15], [0, 0, 0]],
   [99, [0, 0, 15], [0, 0, 0]],
-], [[2.6, 0.4], [15.6, 0.6], [FINALE, 0.3], [FINALE + 7.6, 0.5], [OUTRO + 0.1, 0.4]]);
+], [[2.6, 0.4], [15.6, 0.6], [FINALE, 0.3], [TURN + 0.3, 0.35], [SINK, 0.5], [REVEAL, 0.4], [OUTRO + 0.1, 0.4]]);
 
 function noobAt(r, u) {
   r.reset();
@@ -233,6 +238,82 @@ export function build({ scene, camera, bg, font, lights }) {
     bleachers.add(step);
   }
   scene.add(bleachers);
+  const puddles = SHIRTS.map((c) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.04, 14), toon(c));
+    scene.add(m);
+    return m;
+  });
+
+  const front = [[-0.9, 0x334155, 0x2a1a0a, 0xf1c27d], [0.95, 0x7c2d12, 0xe0b040, 0xc98b5a]].map(([x, shirt, hair, skin]) => {
+    const r = rig({ shirt, sleeves: shirt, pants: 0x1f2937, hair, skin });
+    r.home = new THREE.Vector3(x, -0.05, 5);
+    scene.add(r.base);
+    return r;
+  });
+
+  const artCanvas = document.createElement("canvas");
+  artCanvas.width = 1024;
+  artCanvas.height = 700;
+  const artCtx = artCanvas.getContext("2d");
+  const artTex = new THREE.CanvasTexture(artCanvas);
+  artTex.colorSpace = THREE.SRGBColorSpace;
+  let drawn = -1;
+  const drawHaiku = (n) => {
+    if (n === drawn) return;
+    drawn = n;
+    const g = artCtx.createLinearGradient(0, 0, 0, 700);
+    g.addColorStop(0, "#141a44");
+    g.addColorStop(1, "#2a1238");
+    artCtx.fillStyle = g;
+    artCtx.fillRect(0, 0, 1024, 700);
+    artCtx.strokeStyle = "rgba(255,215,120,0.55)";
+    artCtx.lineWidth = 4;
+    artCtx.strokeRect(28, 28, 968, 644);
+    artCtx.font = "italic 600 78px 'Playfair Display'";
+    const widest = Math.max(...HAIKU.split("\n").map((line) => artCtx.measureText(line).width));
+    artCtx.font = `italic 600 ${Math.floor(78 * Math.min(1, 900 / widest))}px 'Playfair Display'`;
+    artCtx.textAlign = "center";
+    artCtx.textBaseline = "middle";
+    artCtx.fillStyle = "#fff4dc";
+    artCtx.shadowColor = "rgba(255,200,90,0.8)";
+    artCtx.shadowBlur = 18;
+    HAIKU.slice(0, n).split("\n").forEach((line, i) => artCtx.fillText(line, 512, 205 + i * 145));
+    artCtx.shadowBlur = 0;
+    artTex.needsUpdate = true;
+  };
+  const placardCanvas = document.createElement("canvas");
+  placardCanvas.width = 900;
+  placardCanvas.height = 120;
+  const pc = placardCanvas.getContext("2d");
+  pc.fillStyle = "#f4ecd8";
+  pc.fillRect(0, 0, 900, 120);
+  pc.fillStyle = "#1b1b1b";
+  pc.textAlign = "center";
+  pc.font = "italic 600 40px 'Playfair Display'";
+  pc.fillText("Still on the Cold Floor, 2026", 450, 52);
+  pc.font = "600 28px 'Playfair Display'";
+  pc.fillText("a prompt for Claude  ·  human, floor  ·  PRICELESS", 450, 95);
+  const placardTex = new THREE.CanvasTexture(placardCanvas);
+  placardTex.colorSpace = THREE.SRGBColorSpace;
+
+  const painting = new THREE.Group();
+  painting.add(new THREE.Mesh(new THREE.PlaneGeometry(5.2, 3.55), new THREE.MeshBasicMaterial({ map: artTex })));
+  const gilt = new THREE.MeshPhongMaterial({ color: 0xd4a017, specular: 0xfff2b0, shininess: 70, flatShading: true });
+  for (const [w, h, x, y] of [[6.1, 0.45, 0, 2.0], [6.1, 0.45, 0, -2.0], [0.45, 4.45, -2.83, 0], [0.45, 4.45, 2.83, 0]]) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.3), gilt);
+    bar.position.set(x, y, 0.1);
+    painting.add(bar);
+  }
+  for (const [x, y] of [[-2.83, 2], [2.83, 2], [-2.83, -2], [2.83, -2]]) {
+    const knob = new THREE.Mesh(new THREE.IcosahedronGeometry(0.36, 0), gilt);
+    knob.position.set(x, y, 0.25);
+    painting.add(knob);
+  }
+  const placard = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.36), new THREE.MeshBasicMaterial({ map: placardTex }));
+  placard.position.set(0, -2.6, 0.05);
+  painting.add(placard);
+  scene.add(painting);
+
   const TEAR_DROPS = 5;
   const tears = crowd.flatMap((r, i) => [0, 1].flatMap((eye) => Array.from({ length: TEAR_DROPS }, (_, j) => {
     const s = glowSprite("rgba(90,170,255,0.95)");
@@ -278,21 +359,54 @@ export function build({ scene, camera, bg, font, lights }) {
       r.base.scale.setScalar(backOut(seg(t, a, a + 0.35)) * (1 - seg(t, b - 0.2, b)));
     }
 
-    const crowdOn = t >= FINALE + 4.6 && t < OUTRO;
+    painting.visible = t >= ART && t < OUTRO;
+    if (painting.visible) {
+      painting.position.set(0, lerp(13, 5.7, backOut(seg(t, ART, ART + 0.6))), -6.7);
+      painting.rotation.z = Math.sin(t * 2.5) * 0.03 * (1 - seg(t, ART + 0.6, ART + 2));
+      drawHaiku(Math.floor(clamp((t - ART - 0.7) * 16, 0, HAIKU.length)));
+    }
+
+    const crowdOn = t >= CROWD && t < OUTRO;
+    const melt = inOut(seg(t, MELT, MELT + 2.2));
     bleachers.visible = finale;
     crowd.forEach((r, i) => {
       r.base.visible = crowdOn;
+      puddles[i].visible = crowdOn && melt > 0;
       if (!crowdOn) return;
       r.reset();
-      r.base.position.set(r.home.x, r.home.y + STAND * 0.8 + Math.abs(Math.sin(t * 8 + i)) * 0.08, r.home.z);
-      r.base.scale.setScalar(0.8 * backOut(seg(t, FINALE + 4.6 + i * 0.08, FINALE + 5.0 + i * 0.08)));
-      r.lay.rotation.x = 0.12 + Math.sin(t * 8 + i) * 0.05;
-      pose(r.p, { la: [2.5 + Math.sin(t * 6 + i) * 0.2, 0.35], ra: [2.5 + Math.cos(t * 6 + i) * 0.2, 0.35] });
+      const pop = 0.8 * backOut(seg(t, CROWD + i * 0.08, CROWD + 0.4 + i * 0.08));
+      const bob = Math.abs(Math.sin(t * 8 + i)) * 0.08 * (1 - melt);
+      r.base.position.set(r.home.x, r.home.y + STAND * 0.8 * (1 - 0.8 * melt) + bob, r.home.z);
+      r.base.scale.set(pop * (1 + 0.8 * melt), pop * (1 - 0.8 * melt), pop * (1 + 0.8 * melt));
+      r.lay.rotation.set(0.12 + Math.sin(t * 8 + i) * 0.05 * (1 - melt), 0, melt * 0.35 * (i % 2 ? 1 : -1));
+      r.p.userData.mouth.visible = t >= CROWD + 0.6;
+      pose(r.p, { la: [2.5 + Math.sin(t * 6 + i) * 0.2, 0.35 + melt], ra: [2.5 + Math.cos(t * 6 + i) * 0.2, 0.35 + melt] });
       googly(r.p, t, i);
+      puddles[i].position.set(r.home.x, r.home.y + 0.02, r.home.z + 0.15);
+      puddles[i].scale.set(0.05 + 0.75 * melt, 1, 0.05 + 0.45 * melt);
+    });
+
+    front.forEach((r, i) => {
+      const on = t >= CROWD && t < SINK + 1;
+      r.base.visible = on;
+      if (!on) return;
+      r.reset();
+      const turn = inOut(seg(t, TURN + i * 0.15, TURN + 0.5 + i * 0.15));
+      const scream = t >= TURN + 0.3 + i * 0.15;
+      const sink = inOut(seg(t, SINK + i * 0.1, SINK + 0.8 + i * 0.1));
+      r.base.position.set(r.home.x + (scream ? Math.sin(t * 60 + i) * 0.03 : 0), r.home.y - sink * 3.5, r.home.z);
+      r.base.rotation.y = lerp(Math.PI, i ? 2 * Math.PI : 0, turn);
+      r.base.scale.setScalar(backOut(seg(t, CROWD, CROWD + 0.3)));
+      const { head, mouth, whites } = r.p.userData;
+      mouth.visible = scream;
+      head.scale.set(scream ? 0.9 : 1, scream ? 1.25 : 1, 1);
+      whites.forEach((w) => w.scale.setScalar(scream ? 1.3 : 1));
+      pose(r.p, scream ? { la: [0.3, 2.9], ra: [0.3, 2.9] } : { la: [0, 0.1], ra: [0, 0.1] });
+      googly(r.p, t, 7 + i);
     });
     scene.updateMatrixWorld();
     for (const s of tears) {
-      s.visible = crowdOn && t >= FINALE + 5.2;
+      s.visible = crowdOn && t >= CROWD + 0.6 && melt < 0.6;
       if (!s.visible) continue;
       const { r, eye, phase } = s.userData;
       const p = (t * 1.3 + phase) % 1;

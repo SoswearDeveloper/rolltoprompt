@@ -89,6 +89,9 @@ export function person({ skin = 0xf1c27d, shirt = 0xff4d4d, sleeves, pants = 0x2
     whites.push(add(head, new THREE.Mesh(new THREE.SphereGeometry(0.17, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })), sx, 0.06, 0.4));
     pupils.push(add(head, new THREE.Mesh(new THREE.SphereGeometry(0.085, 6, 4), new THREE.MeshBasicMaterial({ color: 0x000000 })), sx, 0.06, 0.56));
   }
+  const mouth = add(head, new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: 0x1a0000 })), 0, -0.22, 0.44);
+  mouth.scale.set(1.3, 1.9, 0.5);
+  mouth.visible = false;
   const arms = [], legs = [];
   for (const side of [-1, 1]) {
     const arm = add(g, new THREE.Group(), side * (0.5 * bulk + 0.12), 1.05, 0);
@@ -122,7 +125,7 @@ export function person({ skin = 0xf1c27d, shirt = 0xff4d4d, sleeves, pants = 0x2
     legs.forEach((l, i) => add(l, new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.0, 0.06), toon(0xffc72c)), (i ? 1 : -1) * 0.19, -0.6, 0));
   }
 
-  g.userData = { arms, legs, pupils, head };
+  g.userData = { arms, legs, pupils, whites, head, mouth };
   return g;
 }
 

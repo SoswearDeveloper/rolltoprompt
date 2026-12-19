@@ -85,7 +85,7 @@ The landing page lives in [`site/`](site/) and deploys to GitHub Pages on every 
 [`promo/`](promo/) renders deliberately cheap three.js videos, vertical 1080×1920 with a soundtrack, frame by frame through headless Chromium and ffmpeg:
 
 - `promo`: stop typing, start rolling, Large Roll Model, skill issue, Semantic Transpiler™ (24 s)
-- `pro-rollers`: a dancer, a martial artist, the Mega Chad Pro Breakdancer and a floor poet whose roll comes out as a haiku (35 s)
+- `pro-rollers`: a dancer, a martial artist, the Mega Chad Pro Breakdancer and a floor poet whose roll comes out as a framed haiku, a prompt for Claude, while the crowd melts (39 s)
 
 ```bash
 cd promo && npm install && npm run render   # → promo/out/<video>.mp4

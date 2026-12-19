@@ -19,6 +19,8 @@ const between = (a, b) => `gte(t,${a})*lt(t,${b})`;
 const boom = (t0) => `0.9*gte(t,${t0})*sin(2*PI*(40+70*exp(-(t-${t0})*5))*(t-${t0}))*exp(-(t-${t0})*2.2)`;
 const saw = (f) => `(2*mod(${f}*t,1)-1)`;
 const horn = (t0) => `0.09*(${between(t0, t0 + 0.18)}+${between(t0 + 0.25, t0 + 0.43)}+${between(t0 + 0.5, t0 + 1)})*(${saw(440)}+${saw(554)}+${saw(659)})`;
+const wail = (t0, len) => `0.07*${between(t0, t0 + len)}*(${saw(`(620-140*(t-${t0})+25*sin(2*PI*6*t))`)}+${saw(`(930-210*(t-${t0}))`)})`;
+const meltSlide = (t0, len) => `0.25*${between(t0, t0 + len)}*sin(2*PI*(500*exp(-(t-${t0})*1.2))*(t-${t0}))*exp(-(t-${t0})*0.8)`;
 const noiseHit = (t0) => `0.5*gte(t,${t0})*(2*random(1)-1)*exp(-(t-${t0})*4)`;
 
 const TRACKS = {
@@ -27,8 +29,9 @@ const TRACKS = {
     return `(1-${lag})*${party}+${boom(17.5)}+${noiseHit(5)}+0.15*${lag}*sgn(sin(2*PI*1000*t))+${horn(19.2)}`;
   },
   "pro-rollers": () => {
-    const soft = between(21.6, 31.6);
-    return `(1-${soft})*${party}+${soft}*(${piano}+${pad})+${boom(2.6)}+${boom(21.6)}+${boom(29.2)}+${boom(31.7)}+${horn(15.6)}`;
+    const finale = 21.6, turn = finale + 6.8, melt = finale + 7.6, sink = finale + 9.4, reveal = sink + 1.4, outro = finale + 13.4;
+    const soft = between(finale, outro);
+    return `(1-${soft})*${party}+${soft}*(${piano}+${pad})+${boom(2.6)}+${boom(finale)}+${wail(turn + 0.3, 1.6)}+${meltSlide(melt, 2.2)}+${boom(sink)}+${boom(reveal)}+${boom(outro + 0.1)}+${horn(15.6)}`;
   },
 };
 
