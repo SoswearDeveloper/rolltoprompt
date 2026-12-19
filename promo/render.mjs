@@ -12,7 +12,8 @@ import { soundtrack } from "./soundtrack.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")));
 const fps = Number(args.fps ?? 30);
-const out = resolve(args.out ?? join(here, "out", "rolltoprompt-promo.mp4"));
+const video = args.video ?? "promo";
+const out = resolve(args.out ?? join(here, "out", `${video}.mp4`));
 const W = 1080, H = 1920;
 
 function findChrome() {
@@ -29,6 +30,7 @@ function findChrome() {
 }
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript" };
+const LOAD_TIMEOUT_MS = 120000;
 const server = createServer(async (req, res) => {
   const path = join(here, decodeURIComponent(new URL(req.url, "http://x").pathname));
   try {
@@ -48,15 +50,15 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 page.on("pageerror", (e) => console.error("page error:", e.message));
-await page.goto(`http://127.0.0.1:${server.address().port}/index.html?render`);
-await page.waitForFunction(() => window.ready === true, null, { timeout: 120000 });
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html?render&video=${encodeURIComponent(video)}`);
+await page.waitForFunction(() => window.ready === true, null, { timeout: LOAD_TIMEOUT_MS });
 const duration = Number(args.duration ?? (await page.evaluate(() => window.DURATION)));
 await mkdir(dirname(out), { recursive: true });
 
 if (args.stills) {
   for (const t of args.stills.split(",").map(Number)) {
     await page.evaluate((t) => window.renderAt(t), t);
-    const file = join(dirname(out), `still-${String(t).padStart(5, "0")}.png`);
+    const file = join(dirname(out), `${video}-${String(t.toFixed(1)).padStart(5, "0")}.png`);
     await writeFile(file, await page.screenshot({ type: "png" }));
     console.log(file);
   }
@@ -64,7 +66,7 @@ if (args.stills) {
   const ff = spawn("ffmpeg", [
     "-loglevel", "error", "-y",
     "-f", "image2pipe", "-framerate", String(fps), "-i", "-",
-    "-f", "lavfi", "-t", String(duration), "-i", soundtrack(duration),
+    "-f", "lavfi", "-t", String(duration), "-i", soundtrack(video, duration),
     "-map", "0:v", "-map", "1:a",
     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
     "-af", `alimiter=limit=0.8:level=false,afade=t=out:st=${duration - 1}:d=1`, "-c:a", "aac", "-b:a", "160k",

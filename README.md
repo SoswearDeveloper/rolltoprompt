@@ -80,15 +80,18 @@ It is deterministic: the same roll always produces the same prompt. This proves 
 
 The landing page lives in [`site/`](site/) and deploys to GitHub Pages on every push to `main`. The in-browser demo runs the same engine on an uploaded video or your webcam.
 
-## Promo video
+## Promo videos
 
-[`promo/`](promo/) is a deliberately cheap three.js scene that renders a 24-second vertical (1080×1920) promo with soundtrack, frame by frame, through headless Chromium and ffmpeg.
+[`promo/`](promo/) renders deliberately cheap three.js videos, vertical 1080×1920 with a soundtrack, frame by frame through headless Chromium and ffmpeg:
+
+- `promo`: stop typing, start rolling, Large Roll Model, skill issue, Semantic Transpiler™ (24 s)
+- `pro-rollers`: a dancer, a martial artist, the Mega Chad Pro Breakdancer and a floor poet whose roll comes out as a haiku (35 s)
 
 ```bash
-cd promo && npm install && npm run render   # → promo/out/rolltoprompt-promo.mp4
+cd promo && npm install && npm run render   # → promo/out/<video>.mp4
 ```
 
-Preview it live with `python3 -m http.server -d promo` and open `http://localhost:8000/`. Add `?t=17.7` to freeze on a moment. `npm run stills` dumps key frames as PNGs.
+Preview live with `python3 -m http.server -d promo`, then open `http://localhost:8000/?video=pro-rollers`. Add `&t=27` to freeze on a moment. Shared pieces (people, captions, camera, the PRO coin) live in `promo/kit.js`; each video is one file in `promo/videos/`.
 
 ## FAQ
 

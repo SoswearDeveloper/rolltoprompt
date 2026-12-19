@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "render": "node render.mjs",
+    "render": "node render.mjs --video=promo && node render.mjs --video=pro-rollers",
+    "render:promo": "node render.mjs --video=promo",
+    "render:pro-rollers": "node render.mjs --video=pro-rollers",
     "stills": "node render.mjs --stills=1,4,6,10,13,15.5,17.7,18.5,20.5,23"
   },
   "devDependencies": {
