@@ -1,0 +1,18 @@
+[project]
+name = "rolltoprompt"
+version = "0.0.1"
+description = "Roll on the mat. Get a prompt. The world's first Large Roll Model."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+rolltoprompt = "rolltoprompt.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rolltoprompt"]

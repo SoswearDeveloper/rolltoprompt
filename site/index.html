@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RollToPrompt™ — STOP TYPING. START ROLLING.</title>
+<meta name="description" content="The world's first Large Roll Model. Turn your jiu-jitsu rolls into AI prompts.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<marquee class="sale" scrollamount="9">🚨 FLASH SALE ENDS IN <b class="countdown">04:59</b> 🚨 PRO IS 0% OFF FOR A LIMITED TIME 🚨 PRICES GOING UP TOMORROW (AND YESTERDAY) 🚨 NOW WITH 40% MORE AI 🚨 BACKED BY 1 (ONE) INVESTOR 🚨</marquee>
+
+<nav>
+  <a class="logo" href="#"><span class="spin">🥋</span> RollToPrompt<sup>™</sup><small>Pro<sup>™</sup></small></a>
+  <div class="links">
+    <a href="#demo">Demo</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://github.com/rayoreher/rolltoprompt">GitHub (open-ish source)</a>
+    <button class="buy small" data-buy>BUY NOW</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="sticker s1">AGI<br>READY</div>
+  <div class="sticker s2">NEW!!<br>v0.0.1</div>
+  <div class="sticker s3">NOT A<br>SCAM*</div>
+  <p class="eyebrow">Introducing the world's first <b>Large Roll Model (LRM)</b></p>
+  <h1>STOP TYPING.<br><span class="rainbow">START ROLLING.</span></h1>
+  <p class="sub">Why write prompts like a peasant? Just <b>roll on the mat</b> in front of a camera and our revolutionary AI turns your movement into a prompt. Then turn that prompt into <span class="hl">PROFESSIONAL TECHNIQUE JARGON**</span>.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/rayoreher/rolltoprompt">⭐ Star on GitHub (free!!)</a>
+    <a class="btn alt" href="#demo">🎥 Try the demo</a>
+    <button class="buy huge" data-buy>💸 BUY PRO NOW 💸</button>
+  </div>
+  <p class="fine">*not legal advice &nbsp; **Pro only. Free tier outputs gibberish. That is the free tier.</p>
+  <p class="spots">⚠️ Only <b id="spots">3</b> Pro seats left in your timezone!</p>
+</header>
+
+<section class="featured">
+  <p>AS FEATURED IN*</p>
+  <div class="logos">
+    <span style="font-family:serif;font-style:italic">The Rolling Times</span>
+    <span style="font-family:Impact,sans-serif">MATWIRED</span>
+    <span style="font-family:monospace">grapple_street_journal</span>
+    <span style="font-family:cursive">Gi Monthly</span>
+    <span style="font-family:Impact,sans-serif;letter-spacing:-2px">SHRIMPCRUNCH</span>
+  </div>
+  <p class="fine">*in our dreams</p>
+</section>
+
+<section id="demo" class="card demo">
+  <h2>🔥 LIVE DEMO 🔥 <span class="badge blink">FREE TIER</span></h2>
+  <p>Upload a video of your roll, or roll live in front of your webcam. The open-source Large Roll Model runs <b>100% in your browser</b> (we couldn't afford servers).</p>
+  <div class="demo-controls">
+    <label class="btn">📁 Upload roll video<input type="file" id="file" accept="video/*" hidden></label>
+    <button class="btn alt" id="cam">🎥 Roll live (webcam)</button>
+    <button class="btn ghost" id="stop" hidden>🛑 Tap out</button>
+  </div>
+  <div class="demo-stage">
+    <video id="preview" muted playsinline hidden></video>
+    <div class="meter"><div id="bar"></div></div>
+  </div>
+  <label class="out-label" for="out">Your prompt (proprietary latent motion tokens):</label>
+  <textarea id="out" rows="4" placeholder="hrrnk ploop ploop ghhk-ghhk mmmmmmmmm skrrt WHUMP">hrrnk ploop ploop ghhk-ghhk mmmmmmmmm skrrt WHUMP</textarea>
+  <div class="translate-row">
+    <button class="buy" id="translate">✨ Translate with PRO ✨</button>
+    <span class="fine">1 free Semantic Token™ included. Then it's $49/mo. That's like 3 smoothies.</span>
+  </div>
+  <div id="steps" class="steps" hidden></div>
+  <div id="jargon" class="jargon" hidden></div>
+</section>
+
+<section id="how" class="how">
+  <h2>HOW IT WORKS <small>(patent pending)(not really)</small></h2>
+  <div class="flow">
+    <div class="step"><span>🤸</span><b>1. You roll</b><p>Shrimp. Bridge. Lie there. All valid input.</p></div>
+    <div class="arrow">➡️</div>
+    <div class="step"><span>🧠</span><b>2. Our AI watches</b><p>It's ffmpeg. But it's <i>watching</i>.</p></div>
+    <div class="arrow">➡️</div>
+    <div class="step"><span>🗣️</span><b>3. Gibberish</b><p><code>hrrnk ploop ghhk</code>. Open source. MIT. Yours forever.</p></div>
+    <div class="arrow">➡️</div>
+    <div class="step"><span>💸</span><b>4. $$$</b><p>You pay us.</p></div>
+    <div class="arrow">➡️</div>
+    <div class="step gold"><span>🎓</span><b>5. Jargon</b><p>"A berimbolo inversion into a back take." Wow.</p></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div><b data-count="4000000000">0</b><span>rolls translated</span></div>
+  <div><b data-count="1">0</b><span>investor</span></div>
+  <div><b data-count="99.97" data-dec="2">0</b><span>% accuracy (Pro)</span></div>
+  <div><b>∞</b><span>hip escapes</span></div>
+</section>
+
+<section class="testimonials">
+  <h2>REAL* TESTIMONIALS</h2>
+  <div class="quotes">
+    <blockquote><p>"I rolled for 20 minutes and it generated a full SaaS. Then I paid $49 and it told me it was a berimbolo."</p><cite>🧔 Chad K. — Black Belt (self-awarded)</cite><div class="stars">⭐⭐⭐⭐⭐⭐</div></blockquote>
+    <blockquote class="tilt"><p>"My coach doesn't understand me. RollToPrompt Pro does."</p><cite>👩 Brenda — 3-stripe white belt, 11 years</cite><div class="stars">⭐⭐⭐⭐⭐</div></blockquote>
+    <blockquote><p>"I don't do jiu-jitsu. I fell down the stairs and it called it a world-class single leg."</p><cite>👨‍💻 Gary — IT department</cite><div class="stars">⭐⭐⭐⭐⭐⭐⭐</div></blockquote>
+    <blockquote class="tilt2"><p>"mmmmmmmmmmmmmmmm"</p><cite>🐌 Anonymous — guard puller</cite><div class="stars">⭐</div></blockquote>
+  </div>
+  <p class="fine">*testimonials generated by rolling on the floor</p>
+</section>
+
+<section id="pricing" class="pricing">
+  <h2>PRICING THAT ROLLS WITH YOU</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>White Belt</h3>
+      <p class="price">$0</p>
+      <ul><li>✅ Open-source gibberish</li><li>✅ Unlimited mmmm</li><li>❌ Knowing what you did</li><li>❌ Dignity</li></ul>
+      <a class="btn alt" href="https://github.com/rayoreher/rolltoprompt">Clone it</a>
+    </div>
+    <div class="plan hot">
+      <div class="ribbon">MOST POPULAR*</div>
+      <h3>Pro™</h3>
+      <p class="price"><s>$4,999</s> $49<small>/mo</small></p>
+      <p class="fine">billed every two weeks</p>
+      <ul><li>✅ Semantic Translator™ (closed source!)</li><li>✅ Professional jargon</li><li>✅ Belt estimation (pending payment)</li><li>✅ Priority mmmm</li></ul>
+      <button class="buy" data-buy>BUY NOW 🔥</button>
+      <p class="fine">*only plan anyone has looked at</p>
+    </div>
+    <div class="plan">
+      <h3>Black Belt Enterprise</h3>
+      <p class="price">$∞</p>
+      <ul><li>✅ Everything in Pro</li><li>✅ Judo add-on</li><li>✅ We roll to your office</li><li>✅ A sales call at 3am</li></ul>
+      <button class="btn ghost" data-buy>Contact sales</button>
+    </div>
+  </div>
+  <p class="lifetime">🤑 LIFETIME DEAL: <b>$4,999</b>, billed weekly 🤑</p>
+</section>
+
+<section class="faq card">
+  <h2>FAQ</h2>
+  <details><summary>Is it AI?</summary><p>Yes.*<br><span class="fine">*It counts pixels that changed.</span></p></details>
+  <details><summary>Is the Pro translator really closed source?</summary><p>Absolutely. It is protected by state-of-the-art security. Please do not open your browser's devtools.</p></details>
+  <details><summary>Does it work for judo?</summary><p>Judo is a premium add-on. Wrestling is coming Q7.</p></details>
+  <details><summary>What if I just lie there?</summary><p>You'll get <code>mmmmmmmmm</code>. Pro translates it to "a strategic positional stall." Same thing, but $49.</p></details>
+  <details><summary>Can I get a refund?</summary><p>Roll your refund request on camera. We'll translate it (Pro only).</p></details>
+  <details><summary>Is this a real product?</summary><p>The gibberish engine is real and open source. Everything else on this page is a bit.</p></details>
+</section>
+
+<footer>
+  <p><a href="https://github.com/rayoreher/rolltoprompt">GitHub</a> · <a href="#pricing">Pricing</a> · <a href="#" data-buy>Investors</a> · <a href="#" data-buy>Careers (unpaid)</a></p>
+  <p>© 2026 RollToPrompt Holdings LLC Inc. Ltd. GmbH S.A. Pty.</p>
+  <p class="tiny">By looking at this page you agree to roll. RollToPrompt is not responsible for mat burn, ringworm, or the prompts you generate. "Large Roll Model" is not a trademark but we say ™ anyway. Accuracy figures measured by us, on us, vibes-based. Past gibberish does not guarantee future gibberish. Pro features may require Pro Max. Pro Max may require Enterprise. Enterprise may require a second mortgage. Side effects include speaking in grunts.</p>
+  <p class="parody">🃏 This is a parody. Nothing is for sale, no payment is ever taken, and no account exists. The open-source part is real.</p>
+</footer>
+
+<div class="cookie" id="cookie">
+  🍪 We use cookies to track your rolls.
+  <button data-cookie>Accept</button><button data-cookie>Accept harder</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<button class="chat-bubble" id="chatBtn">🥋💬 <span class="dot">1</span></button>
+<div class="chat" id="chat" hidden>
+  <div class="chat-head">Sensei-bot <small>● online (always)</small><button id="chatX">✕</button></div>
+  <div class="chat-log" id="chatLog"><p class="bot">Osu! 👋 Have you considered upgrading to Pro?</p></div>
+  <form id="chatForm"><input id="chatIn" placeholder="Ask Sensei-bot anything…" autocomplete="off"><button>➤</button></form>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-x" data-close>✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
